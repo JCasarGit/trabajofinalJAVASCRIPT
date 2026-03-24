@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Simracing | Contacto</title>
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+
+    <style>
+        /* Estilos específicos para la página de contacto */
+        .info-contacto {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .info-contacto h3 { color: var(--color-secundario); margin-bottom: 10px; }
+        
+        /* El contenedor del mapa debe tener una altura fija para que se vea */
+        #mapa {
+            height: 500px;
+            width: 100%;
+            border-radius: 5px;
+            border: 2px solid #ccc;
+            z-index: 1; /* Para que no se ponga por encima del menú principal */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Apex Simracing</h1> 
+        </div>
+        <nav id="menu-principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="presupuesto.html">Presupuesto</a></li>
+                <li><a href="contacto.html" class="activo">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="seccion-contacto">
+            <h2>Dónde Encontrarnos</h2>
+            <p>Ven a probar nuestros simuladores en persona o contacta con nosotros para cualquier duda técnica sobre tu setup.</p>
+
+            <div class="info-contacto">
+                <h3>Apex Simracing HQ</h3>
+                <p><strong>Dirección:</strong> Curva de la Herradura 45, 28000, Madrid</p>
+                <p><strong>Teléfono:</strong> 900 123 456</p>
+                <p><strong>Email:</strong> boxes@apexsimracing.com</p>
+                <p><strong>Horario:</strong> Lunes a Viernes (10:00 - 20:00)</p>
+            </div>
+
+            <h3>Calcula tu ruta hasta la tienda:</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">(Nota: Necesitarás aceptar el permiso de ubicación en tu navegador para calcular la ruta)</p>
+            <div id="mapa"></div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="aviso-legal">
+            <p>Apex Simracing © 2026 - <a href="#">Aviso Legal y Política de Privacidad</a></p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+    
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Simracing | Presupuesto</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Unos estilos rápidos y exclusivos para que el formulario se vea profesional */
+        form { background: #fff; padding: 20px; border-radius: 5px; }
+        fieldset { border: 1px solid #ccc; padding: 20px; margin-bottom: 20px; border-radius: 5px; }
+        legend { font-weight: bold; color: var(--color-secundario); padding: 0 10px; }
+        .campo { margin-bottom: 15px; }
+        .campo label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .campo input[type="text"], .campo input[type="email"], .campo input[type="number"], .campo select {
+            width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 3px;
+        }
+        .error { color: red; font-size: 0.8rem; display: none; }
+        .total-box { background: #1a1a1a; color: #fff; padding: 15px; text-align: right; font-size: 1.5rem; border-radius: 5px; margin-bottom: 20px;}
+        .total-box span { color: #e60000; font-weight: bold; }
+        .botones button { padding: 10px 20px; border: none; border-radius: 3px; cursor: pointer; font-weight: bold; text-transform: uppercase;}
+        .btn-enviar { background: #e60000; color: white; }
+        .btn-reset { background: #666; color: white; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Apex Simracing</h1> 
+        </div>
+        <nav id="menu-principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="presupuesto.html" class="activo">Presupuesto</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="seccion-presupuesto">
+            <h2>Configura tu Setup</h2>
+            <p>Rellena tus datos y selecciona tu equipamiento. El precio se actualizará automáticamente.</p>
+
+            <form id="formulario-presupuesto">
+                <fieldset>
+                    <legend>Datos de Piloto (Contacto)</legend>
+                    
+                    <div class="campo">
+                        <label for="nombre">Nombre (Máx 15 letras):</label>
+                        <input type="text" id="nombre" name="nombre" maxlength="15">
+                        <span class="error" id="error-nombre">Solo letras, máximo 15 caracteres.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="apellidos">Apellidos (Máx 40 letras):</label>
+                        <input type="text" id="apellidos" name="apellidos" maxlength="40">
+                        <span class="error" id="error-apellidos">Solo letras, máximo 40 caracteres.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono (Máx 9 números):</label>
+                        <input type="text" id="telefono" name="telefono" maxlength="9">
+                        <span class="error" id="error-telefono">Solo números, máximo 9 dígitos.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">Correo electrónico:</label>
+                        <input type="email" id="email" name="email">
+                        <span class="error" id="error-email">Introduce un email válido.</span>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Tu Equipamiento</legend>
+
+                    <div class="campo">
+                        <label for="producto">Elige tu producto principal:</label>
+                        <select id="producto" name="producto">
+                            <option value="0">-- Selecciona un producto --</option>
+                            <option value="250">Volante de Iniciación (Engranajes) - 250€</option>
+                            <option value="500">Base Direct Drive 9Nm - 500€</option>
+                            <option value="400">Cockpit de Aluminio Perfilado - 400€</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label>Añade extras (opcional):</label>
+                        <label><input type="checkbox" class="extra" value="50"> Levas magnéticas (+50€)</label><br>
+                        <label><input type="checkbox" class="extra" value="100"> Quick Release Metálico (+100€)</label><br>
+                        <label><input type="checkbox" class="extra" value="30"> Guantes de Simracing (+30€)</label>
+                    </div>
+
+                    <div class="campo">
+                        <label for="plazo">Plazo de entrega flexible (Descuento):</label>
+                        <p style="font-size: 0.8rem; margin-bottom: 5px;">Si no tienes prisa, dinos cuántos días estás dispuesto a esperar. Te descontaremos un 1% por cada día extra de espera (máximo 15% de descuento).</p>
+                        <input type="number" id="plazo" name="plazo" min="0" max="30" value="0">
+                    </div>
+                </fieldset>
+
+                <div class="total-box">
+                    Presupuesto Estimado: <span id="total-precio">0.00 €</span>
+                </div>
+
+                <fieldset>
+                    <legend>Finalizar</legend>
+                    <div class="campo">
+                        <label>
+                            <input type="checkbox" id="condiciones"> He leído y acepto la política de privacidad.
+                        </label>
+                        <span class="error" id="error-condiciones">Debes aceptar las condiciones.</span>
+                    </div>
+                    
+                    <div class="botones">
+                        <button type="submit" class="btn-enviar">Solicitar Presupuesto</button>
+                        <button type="reset" class="btn-reset" id="btn-reset">Limpiar Formulario</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="aviso-legal">
+            <p>Apex Simracing © 2026 - <a href="#">Aviso Legal y Política de Privacidad</a></p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

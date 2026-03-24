@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Simracing | Galería</title>
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Estilos específicos para la galería */
+        .contenedor-galeria {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .visor-principal {
+            width: 100%;
+            height: 450px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 3px solid var(--color-principal);
+            background-color: #000; /* Fondo negro por si la foto no carga rápido */
+        }
+
+        .visor-principal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Hace que la foto llene el recuadro sin deformarse */
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .miniaturas {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .miniatura {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            cursor: pointer;
+            border-radius: 3px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .miniatura:hover {
+            opacity: 0.9;
+        }
+
+        /* Clase para resaltar la miniatura que está seleccionada actualmente */
+        .miniatura.activa {
+            border-color: var(--color-secundario);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Apex Simracing</h1> 
+        </div>
+        <nav id="menu-principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="galeria.html" class="activo">Galería</a></li>
+                <li><a href="presupuesto.html">Presupuesto</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="seccion-galeria">
+            <h2>Nuestros Setups en Acción</h2>
+            <p>Echa un vistazo a los simuladores de nuestros clientes y a los detalles de nuestros componentes de alta gama.</p>
+
+            <div class="contenedor-galeria">
+                <div class="visor-principal">
+                    <img id="imagen-principal" src="../images/setup.png" alt="Mi setup de simracing">
+                </div>
+
+                <div class="miniaturas">
+                    <img class="miniatura activa" src="../images/setup.png" alt="Mi setup de simracing">
+                    
+                    <img class="miniatura" src="../images/volante.png" alt="Volante Direct Drive">
+                    
+                    <img class="miniatura" src="../images/pedales.png" alt="Pedales con célula de carga">
+                    
+                    <img class="miniatura" src="../images/cockpit.png" alt="Cockpit de aluminio">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="aviso-legal">
+            <p>Apex Simracing © 2026 - <a href="#">Aviso Legal y Política de Privacidad</a></p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
